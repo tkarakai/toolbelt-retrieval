@@ -24,7 +24,9 @@
       "services",
       "secrets"
     ],
-    "optional": []
+    "optional": [
+      "ui.collapsible-cards"
+    ]
   },
   "data": {
     "schema": 1

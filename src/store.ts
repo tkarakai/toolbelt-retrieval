@@ -54,26 +54,28 @@ export class Index {
 		this.db.close();
 	}
 
-	/** Adds or replaces items; unchanged ones (same title and text) keep their vectors. */
+	/** Adds or replaces items; unchanged ones (same title and text) keep their vectors. Says how many were new and how many replaced. */
 	upsert(items: Item[]) {
-		let changed = 0;
+		let added = 0;
+		let updated = 0;
 		const find = this.db.query<{ hash: string }, [string]>("select hash from item where id = ?");
 		this.db.transaction(() => {
 			for (const item of items) {
 				const title = item.title ?? "";
 				const hash = Bun.hash(`${title}\n${item.text}`).toString(16);
-				if (find.get(item.id)?.hash === hash) continue;
-				this.drop(item.id);
+				const before = find.get(item.id);
+				if (before?.hash === hash) continue;
+				if (before) (this.drop(item.id), updated++);
+				else added++;
 				this.db.run("insert into item values (?, ?, ?, ?)", [item.id, title, hash, Date.now()]);
 				chunks(item.text || title).forEach((text, ord) => {
 					const { lastInsertRowid } = this.db.run("insert into chunk(item, ord, title, text) values (?, ?, ?, ?)", [item.id, ord, title, text]);
 					this.db.run("insert into fts(rowid, title, text) values (?, ?, ?)", [lastInsertRowid, title, text]);
 				});
-				changed++;
 			}
 		})();
-		if (changed) this.cache = undefined;
-		return changed;
+		if (added + updated) this.cache = undefined;
+		return { added, updated };
 	}
 
 	remove(ids: string[]) {

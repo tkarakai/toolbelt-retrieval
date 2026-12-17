@@ -46,7 +46,7 @@ function answerSecrets(h: Host) {
 
 async function start(sandbox = true) {
 	stopKeychain();
-	host = fakeHost(retrieval(), { sandbox });
+	host = fakeHost(retrieval({ log: () => {} }), { sandbox });
 	stopKeychain = answerSecrets(host);
 	await host.hello();
 	return host;
@@ -198,9 +198,9 @@ describe("service", () => {
 		expect(st).toMatchObject({ state: "ready", embedded: st.chunks });
 	});
 
-	test("keeps its index out of history snapshots, and its settings in them", async () => {
+	test("keeps its index and activity out of history snapshots, and its settings in them", async () => {
 		const h = await start();
-		expect(h.history).toEqual({ exclude: ["index"] });
+		expect(h.history).toEqual({ exclude: ["index", "activity"] });
 	});
 });
 

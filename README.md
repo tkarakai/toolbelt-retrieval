@@ -10,7 +10,8 @@ task "Pay the venue deposit by Friday".
 1. Run oMLX on your Mac with an embedding model; EmbeddingGemma 2
    (`mlx-community/embeddinggemma-2-8bit`, listed as `embeddinggemma-2-8bit`) is the default.
    Retrieval never downloads models: oMLX keeps them.
-2. Install Retrieval in ToolBelt. Its screen says whether it finds by meaning. Under Embeddings,
+2. Install Retrieval in ToolBelt. Its screen says whether it finds by meaning, how far each
+   plugin's index is embedded and when it last changed, and what it did lately. Under Embeddings,
    set oMLX's address if it isn't the usual one, its API key if it has one (ToolBelt keeps it in
    your Mac's Keychain), and another embedding model if you like: everything is embedded again.
 3. A plugin that uses Find by meaning asks for it in its Services section in Settings → Plugins:
