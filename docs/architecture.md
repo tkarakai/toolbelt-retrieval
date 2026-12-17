@@ -13,12 +13,14 @@ Retrieval never takes a caller's word for who it is.
 | --- | --- |
 | `src/index.ts` | `definePlugin(retrieval())` |
 | `src/plugin.ts` | The plugin: the service methods, the screen, the embedding runs and the oMLX check |
+| `src/activity.ts` | `Activity`: what Retrieval did (kept, bounded, written to the log) and the callers it has indexes for |
 | `src/settings.ts` | The person's settings (`settings.json`) and the Keychain name of the oMLX key |
 | `src/embedder.ts` | `OmlxEmbedder` (oMLX's `/v1/embeddings`), `FakeEmbedder` (sandbox, tests), EmbeddingGemma's prompts |
 | `src/store.ts` | `Index`: one SQLite file per caller with FTS5 for words and a table of vectors; chunking; limits |
 | `src/rank.ts` | Ranking: exact matches, then words and meaning fused by rank |
-| `scripts/verify-package.ts` | Runs the built archive alone: screen, indexing, search, forget, prepare |
+| `scripts/verify-package.ts` | Runs the built archive alone: screen, indexing, search, forget and its activity entry, prepare |
 | `test/retrieval.test.ts` | The service over the SDK's fake host, the store, ranking, and a golden set |
+| `test/activity.test.ts` | The activity record (kept, bounded, bursts added together), and the screen and log over the fake host |
 
 ## The service
 
@@ -90,8 +92,9 @@ used. EmbeddingGemma models get their prompts (`task: search result | query: …
 `title: none | text: …`); other models get the text as it is.
 
 On start (active mode) and after each settings change Retrieval checks oMLX, then embeds every
-chunk that has no vector from the configured model, in every open index. An index opens on its
-caller's first call; what an earlier run left without vectors is embedded then. Embedding runs one
+chunk that has no vector from the configured model, in every open index. On start the indexes of
+the callers it knows (`activity/activity.json`) open, so the screen lists them and what an earlier
+run left without vectors is embedded; any other index opens on its caller's first call. Embedding runs one
 at a time; a call during a run asks for another pass. When the model changes, chunks are embedded
 again and the old model's vectors are dropped once the new model's are there. A failed check or
 run makes search answer by words and is retried every minute.
@@ -104,11 +107,39 @@ judging ranking.
 
 ## Screen
 
-One screen: an Embeddings card (whether it finds by meaning and with what, or why only by words,
-and the settings form: oMLX address, API key, embedding model) and an Indexes card (each caller
-with an open index: its items and how much of it has embeddings).
+One screen, read-only for agents:
+
+- **Embeddings**: whether it finds by meaning and with what, or why only by words, and the settings
+  form (oMLX address, API key, embedding model).
+- **Indexes**: each caller with an open index: its items; By meaning (`100%`, `Embedding 40 of 94`
+  while a run goes, or `Stopped at 40 of 94` in the warning tone with why in a few words); and
+  Updated, when an `upsert` or `remove` last changed something.
+- **Activity** (collapsible where the host offers `ui.collapsible-cards`): the last 50 events,
+  newest first, each a short title, a detail line and when.
+
+## Activity and the log
+
+`Activity` (`src/activity.ts`) keeps what Retrieval did in `activity/activity.json`, written whole
+and renamed into place; a file that doesn't read starts over, and a failed write is logged, never
+failing the call that made it. Each entry is also a line on stderr, which ToolBelt keeps as the
+plugin's log, where smaller events go too. Entries name plugins, counts, models, addresses and why
+embedding stopped; never an item's text, a query or the API key.
+
+| Event | Screen | Log |
+| --- | --- | --- |
+| A caller's `upsert` or `remove` changed something | One entry per burst: calls within a minute of its first one are added to it (`OnTrack: 3 items updated, 1 removed`), unless something else about that caller came in between; the first into an empty, never-synced index is its first sync | Every call |
+| An index has every chunk embedded | Its first embedding, one of 20 chunks or more, or one finishing what stopped or a new model started | Every run |
+| How searches answer: by meaning (with the model) or by words (and why) | When it differs from the last recorded, so a restart or a retry that finds the same adds none; by words with chunks left reads "Embedding stopped" | Also the first after a start |
+| A caller's index deleted | By the person (ToolBelt's `forget`) or by the caller (`clear`), with its items | Also a `forget` with nothing to delete |
+| Settings: the address, the model (everything embedded again), the API key saved or removed | Each | Each |
+
+The record also keeps each caller with an index (`known`: its plugin, name and repository, and
+when its items last changed), dropped when its index is deleted.
 
 ## Settings and data
 
 `settings.json` holds `endpoint` and `model` (empty for the usual ones), written whole and
-renamed into place. Data schema 1; no migration (the files are created when first needed).
+renamed into place. `activity/activity.json` is the activity record. History snapshots leave out
+`index` and `activity` (`history.exclude`): the indexes are rebuilt from what callers send, and the
+record is a log, not data to restore. Data schema 1; no migration (the files are created when first
+needed).

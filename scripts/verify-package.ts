@@ -1,8 +1,8 @@
 // Runs the built archive the way Toolbelt does: extracted into a temporary folder with no source
 // checkout or node_modules and a fresh data directory, in sandbox mode (the fake embedder, no
 // network). Its screen renders; a caller indexes rows and finds one by meaning through the
-// `retrieval` service, with ToolBelt's word for who calls; a forget deletes that caller's index;
-// then a clean prepare and shutdown.
+// `retrieval` service, with ToolBelt's word for who calls; a forget deletes that caller's index,
+// and the activity records the sync and the delete; then a clean prepare and shutdown.
 import { $ } from "bun";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -67,6 +67,8 @@ try {
 			}
 			if (msg.type === "service-result" && msg.id === "forget") {
 				if (indexes().length !== 0) throw Error("Expected the caller's index deleted");
+				const activity = await Bun.file(join(data, "activity", "activity.json")).text();
+				if (!activity.includes("Deleted Notes' index (3 items)") || !activity.includes("At your request in ToolBelt") || !activity.includes("Notes: first sync, 3 items")) throw Error("Expected the sync and the delete in the activity");
 				step = "prepare";
 				send({ type: "prepare", requestId: "verify", reason: "upgrade" });
 			}
