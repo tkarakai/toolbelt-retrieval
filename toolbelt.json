@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "id": "retrieval",
+  "name": "Retrieval",
+  "description": "Finds other plugins' rows by meaning as well as by words, with embeddings from oMLX on this Mac. Other plugins use it once you allow them in Settings → Plugins.",
+  "icon": "scan-search",
+  "version": "0.0.0",
+  "protocol": 3,
+  "agent": {
+    "access": "read"
+  },
+  "entry": "index.js",
+  "repo": "tkarakai/toolbelt-retrieval",
+  "requires": {
+    "host": ">=0.41.0",
+    "bun": ">=1.3.0",
+    "platforms": [
+      "portable"
+    ]
+  },
+  "capabilities": {
+    "required": [
+      "ui.core",
+      "services",
+      "secrets"
+    ],
+    "optional": []
+  },
+  "data": {
+    "schema": 1
+  },
+  "screens": [
+    {
+      "id": "main",
+      "title": "Retrieval",
+      "default": true
+    }
+  ],
+  "services": {
+    "provides": [
+      {
+        "id": "retrieval",
+        "api": "1.0.0",
+        "title": "Find by meaning",
+        "description": "Keeps an index of the rows a plugin sends it and finds them by meaning as well as by words. Embeddings come from the oMLX server set on Retrieval's screen: this Mac unless you change it."
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "toolbelt-retrieval",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Find by meaning for Toolbelt plugins: a shared index that finds rows by meaning and by words, with embeddings from oMLX. A Toolbelt plugin.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "build": "bun scripts/build.ts",
+    "package": "bun scripts/package.ts",
+    "release:plugin": "bun run --bun toolbelt-release plugin",
+    "release:plugin:retry": "bun run --bun toolbelt-release plugin:retry"
+  },
+  "dependencies": {
+    "@toolbelt/sdk": "https://github.com/tkarakai/toolbelt/releases/download/sdk-v0.31.0/toolbelt-sdk-0.31.0.tgz"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "~7.0.2"
+  }
+}
