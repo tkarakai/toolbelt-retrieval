@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Retrieval's page is a settings page: with ToolBelt 0.46.0 or newer it shows in Settings → Plugin settings and Retrieval no longer takes a row in the sidebar or a place in the popover's row of tools. When oMLX refuses the API key, the message says to enter it in Retrieval's settings.
 
 ## 0.2.1 — 2026-12-22
 - Built with ToolBelt SDK 0.33.0 (was 0.31.0). Its packaging check now runs Retrieval against an empty secret store, as ToolBelt's release check does. What Retrieval does is unchanged.

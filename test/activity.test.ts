@@ -140,7 +140,7 @@ describe("activity record", () => {
 		expect(changesText({ added: 1, updated: 0, removed: 0 })).toBe("1 item added");
 		expect(changesText({ added: 0, updated: 3, removed: 1 })).toBe("3 items updated, 1 removed");
 		expect(changesText({ added: 2, updated: 1, removed: 0, first: true })).toBe("first sync, 2 items, 1 updated");
-		expect(shortReason("oMLX refused the API key: enter the key oMLX shows under Embeddings on Retrieval's screen")).toBe("oMLX refused the API key");
+		expect(shortReason("oMLX refused the API key: enter the key oMLX shows under Embeddings in Retrieval's settings")).toBe("oMLX refused the API key");
 		expect(shortReason("Can't reach oMLX at http://127.0.0.1:8000 (Unable to connect)")).toBe("oMLX isn't reachable");
 		expect(shortReason("oMLX doesn't have nomic: install it in oMLX, or pick one it has")).toBe("oMLX doesn't have the model");
 	});
