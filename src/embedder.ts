@@ -50,7 +50,7 @@ export class OmlxEmbedder implements Embedder {
 		} catch (e) {
 			throw new Error(`Can't reach oMLX at ${this.endpoint} (${(e as Error).message})`);
 		}
-		if (response.status === 401 || response.status === 403) throw new Error("oMLX refused the API key: enter the key oMLX shows under Embeddings on Retrieval's screen");
+		if (response.status === 401 || response.status === 403) throw new Error("oMLX refused the API key: enter the key oMLX shows under Embeddings in Retrieval's settings");
 		if (!response.ok) throw new Error(`oMLX answered ${response.status}: ${(await response.text()).slice(0, 200)}`);
 		return response.json() as Promise<unknown>;
 	}

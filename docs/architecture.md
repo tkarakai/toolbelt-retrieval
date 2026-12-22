@@ -107,7 +107,8 @@ judging ranking.
 
 ## Screen
 
-One screen, read-only for agents:
+One settings screen (`role: "settings"`), read-only for agents. ToolBelt 0.46.0 or newer shows it in
+Settings → Plugin settings, and Retrieval takes no place in the sidebar:
 
 - **Embeddings**: whether it finds by meaning and with what, or why only by words, and the settings
   form (oMLX address, API key, embedding model).

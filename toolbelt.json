@@ -35,7 +35,7 @@
     {
       "id": "main",
       "title": "Retrieval",
-      "default": true
+      "role": "settings"
     }
   ],
   "services": {
