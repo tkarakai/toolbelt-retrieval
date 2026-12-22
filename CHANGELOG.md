@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Built with ToolBelt SDK 0.33.0 (was 0.31.0). Its packaging check now runs Retrieval against an empty secret store, as ToolBelt's release check does. What Retrieval does is unchanged.
 
 ## 0.2.0 — 2026-12-17
 - Retrieval's screen shows what it's doing. Each plugin's index says when it last changed and how far embedding has got ("Embedding 40 of 94"), or where it stopped and why ("Stopped at 40 of 94 · oMLX refused the API key"). A new Activity list keeps the last 50 events across restarts: a plugin's first sync and later ones (a minute's changes together), embedding finished, embedding stopped and searches falling back to words (and back to meaning), a new model or address, the API key saved or removed, and an index deleted at your request in ToolBelt or the plugin's. The same events go to Retrieval's log in ToolBelt, never with your items' text, searches or the API key. Indexes Retrieval knows show again as soon as it starts, before their plugins call.
