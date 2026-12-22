@@ -1,6 +1,6 @@
 {
   "name": "toolbelt-retrieval",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "Find by meaning for Toolbelt plugins: a shared index that finds rows by meaning and by words, with embeddings from oMLX. A Toolbelt plugin.",
   "type": "module",
