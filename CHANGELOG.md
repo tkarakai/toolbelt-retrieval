@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.2.1 — 2026-12-22
 - Built with ToolBelt SDK 0.33.0 (was 0.31.0). Its packaging check now runs Retrieval against an empty secret store, as ToolBelt's release check does. What Retrieval does is unchanged.
 
 ## 0.2.0 — 2026-12-17
