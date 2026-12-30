@@ -16,7 +16,7 @@
     "@toolbelt/sdk": "https://github.com/tkarakai/toolbelt/releases/download/sdk-v0.33.0/toolbelt-sdk-0.33.0.tgz"
   },
   "devDependencies": {
-    "@types/bun": "1.4.5",
-    "typescript": "~7.0.2"
+    "@types/bun": "1.5.0",
+    "typescript": "~7.1.2"
   }
 }
