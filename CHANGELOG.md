@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Rebuilt with updated development dependencies (Bun types 1.5, TypeScript 7.1). What Retrieval does is unchanged.
 
 ## 0.2.2 — 2026-12-22
 - Retrieval's page is a settings page: with ToolBelt 0.46.0 or newer it shows in Settings → Plugin settings and Retrieval no longer takes a row in the sidebar or a place in the popover's row of tools. When oMLX refuses the API key, the message says to enter it in Retrieval's settings.
